@@ -22,7 +22,12 @@ export class AuthUserTypeOrmEntity {
   @Column({ type: 'varchar', length: 255, unique: true })
   email: string;
 
-  @Column({ type: 'varchar', length: 255, nullable: true, name: 'password_hash' })
+  @Column({
+    type: 'varchar',
+    length: 255,
+    nullable: true,
+    name: 'password_hash',
+  })
   password_hash: string | null;
 
   @Column({

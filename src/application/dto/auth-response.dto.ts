@@ -21,10 +21,17 @@ export class AuthUserDto {
   @ApiProperty({ description: 'User email' })
   email: string;
 
-  @ApiProperty({ description: 'User role', enum: ['admin', 'student', 'ambassador'] })
+  @ApiProperty({
+    description: 'User role',
+    enum: ['admin', 'student', 'ambassador'],
+  })
   role: string;
 
-  @ApiProperty({ description: 'User profile', required: false, type: UserProfileDto })
+  @ApiProperty({
+    description: 'User profile',
+    required: false,
+    type: UserProfileDto,
+  })
   profile?: UserProfileDto;
 }
 

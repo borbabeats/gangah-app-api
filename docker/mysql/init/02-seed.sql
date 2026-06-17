@@ -52,6 +52,3 @@ INSERT INTO `products` (`id`, `name`, `description`, `category`, `price_cents`, 
 (UUID(), 'Garrafa Gangah 750ml', 'Garrafa térmica em aço, mantém gelado por 12h.', 'drinkware', 14900, 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800'),
 (UUID(), 'Garrafa Gangah 1L Gold', 'Edição limitada com gravação dourada.', 'drinkware', 17900, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800');
 
--- Insert ambassador sample data with diploma and specialties
-INSERT INTO `profiles` (`id`, `name`, `email`, `phone`, `bio`, `specialties`, `diploma_earned_at`) VALUES
-('550e8400-e29b-41d4-a716-446655440002', 'Ambassador Name', 'ambassador@example.com', '11912345678', 'Embaixador especializado em percussão e improvisação', JSON_ARRAY('percussão', 'improvisação', 'ensino'), '2024-09-01 18:00:00');

@@ -30,8 +30,17 @@ async function bootstrap() {
 
   await app.listen(process.env.PORT ?? 3000);
   console.log(`Application is running on: ${await app.getUrl()}`);
-  console.log(`API endpoints: http://localhost:${process.env.PORT ?? 3000}/api`);
-  console.log(`App endpoints: http://localhost:${process.env.PORT ?? 3000}/app`);
-  console.log(`Swagger documentation: http://localhost:${process.env.PORT ?? 3000}/api-docs`);
+  console.log(
+    `API endpoints: http://localhost:${process.env.PORT ?? 3000}/api`,
+  );
+  console.log(
+    `App endpoints: http://localhost:${process.env.PORT ?? 3000}/app`,
+  );
+  console.log(
+    `Swagger documentation: http://localhost:${process.env.PORT ?? 3000}/api-docs`,
+  );
 }
-bootstrap();
+bootstrap().catch((error) => {
+  console.error('Error starting application:', error);
+  process.exit(1);
+});

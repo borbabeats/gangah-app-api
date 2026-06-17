@@ -4,8 +4,13 @@ import { Registration } from '../../../domain/entities/registration.entity';
 import { RegistrationStatus } from '../../../domain/value-objects/registration-status.enum';
 import { CreateRegistrationDto } from '../../dto/create-registration.dto';
 
-export class CreateRegistrationUseCase implements UseCase<CreateRegistrationDto, Registration> {
-  constructor(private readonly registrationRepository: RegistrationRepository) {}
+export class CreateRegistrationUseCase implements UseCase<
+  CreateRegistrationDto,
+  Registration
+> {
+  constructor(
+    private readonly registrationRepository: RegistrationRepository,
+  ) {}
 
   async execute(input: CreateRegistrationDto): Promise<Registration> {
     const existing = await this.registrationRepository.findByUserIdAndEventId(

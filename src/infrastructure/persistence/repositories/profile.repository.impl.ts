@@ -39,7 +39,9 @@ export class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   async findByUserId(userId: string): Promise<Profile | null> {
-    const entity = await this.typeOrmRepository.findOne({ where: { id: userId } });
+    const entity = await this.typeOrmRepository.findOne({
+      where: { id: userId },
+    });
     return entity ? this.toDomain(entity) : null;
   }
 

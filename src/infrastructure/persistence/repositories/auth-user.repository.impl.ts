@@ -3,7 +3,10 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AuthUserRepository } from '../../../domain/repositories/auth-user.repository.interface';
 import { AuthUser } from '../../../domain/entities/auth-user.entity';
-import { AuthRole, AuthProvider } from '../../../domain/value-objects/auth-role.enum';
+import {
+  AuthRole,
+  AuthProvider,
+} from '../../../domain/value-objects/auth-role.enum';
 import { AuthUserTypeOrmEntity } from '../mysql/entities/auth-user.typeorm.entity';
 
 @Injectable()

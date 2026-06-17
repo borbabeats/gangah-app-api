@@ -20,8 +20,9 @@ export class Product extends BaseEntity {
     inStock: boolean = true,
     createdAt?: Date,
     updatedAt?: Date,
+    deletedAt?: Date | null,
   ) {
-    super(id, createdAt, updatedAt);
+    super(id, createdAt, updatedAt, deletedAt);
     this._name = name;
     this._category = category;
     this._price = price;

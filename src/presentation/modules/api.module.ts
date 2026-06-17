@@ -10,10 +10,14 @@ import { CreateEventUseCase } from '../../application/use-cases/event/create-eve
 import { GetEventsUseCase } from '../../application/use-cases/event/get-events.use-case';
 import { GetEventByIdUseCase } from '../../application/use-cases/event/get-event-by-id.use-case';
 import { GetAllEventsUseCase } from '../../application/use-cases/event/get-all-events.use-case';
+import { DeleteEventUseCase } from '../../application/use-cases/event/delete-event.use-case';
 import { CreateRegistrationUseCase } from '../../application/use-cases/registration/create-registration.use-case';
 import { ConfirmRegistrationUseCase } from '../../application/use-cases/registration/confirm-registration.use-case';
 import { GetAllRegistrationsUseCase } from '../../application/use-cases/registration/get-all-registrations.use-case';
 import { GetAllProductsUseCase } from '../../application/use-cases/product/get-all-products.use-case';
+import { GetProductByIdUseCase } from '../../application/use-cases/product/get-product-by-id.use-case';
+import { DeleteProductUseCase } from '../../application/use-cases/product/delete-product.use-case';
+import { CreateProductUseCase } from '../../application/use-cases/product/create-product.use-case';
 import { LoginUseCase } from '../../application/use-cases/auth/login.use-case';
 import { EventRepositoryImpl } from '../../infrastructure/persistence/repositories/event.repository.impl';
 import { RegistrationRepositoryImpl } from '../../infrastructure/persistence/repositories/registration.repository.impl';
@@ -73,13 +77,21 @@ import { ProductTypeOrmEntity } from '../../infrastructure/persistence/mysql/ent
       provide: 'ProfileRepository',
       useExisting: ProfileRepositoryImpl,
     },
+    {
+      provide: 'ProductRepository',
+      useExisting: ProductRepositoryImpl,
+    },
     CreateEventUseCase,
     GetEventsUseCase,
     GetAllEventsUseCase,
+    DeleteEventUseCase,
     CreateRegistrationUseCase,
     ConfirmRegistrationUseCase,
     GetAllRegistrationsUseCase,
     GetAllProductsUseCase,
+    GetProductByIdUseCase,
+    DeleteProductUseCase,
+    CreateProductUseCase,
     {
       provide: LoginUseCase,
       useFactory: (
@@ -91,42 +103,74 @@ import { ProductTypeOrmEntity } from '../../infrastructure/persistence/mysql/ent
     },
     {
       provide: CreateEventUseCase,
-      useFactory: (eventRepo: EventRepositoryImpl) => new CreateEventUseCase(eventRepo),
+      useFactory: (eventRepo: EventRepositoryImpl) =>
+        new CreateEventUseCase(eventRepo),
       inject: [EventRepositoryImpl],
     },
     {
       provide: GetEventsUseCase,
-      useFactory: (eventRepo: EventRepositoryImpl) => new GetEventsUseCase(eventRepo),
+      useFactory: (eventRepo: EventRepositoryImpl) =>
+        new GetEventsUseCase(eventRepo),
       inject: [EventRepositoryImpl],
     },
     {
       provide: GetEventByIdUseCase,
-      useFactory: (eventRepo: EventRepositoryImpl) => new GetEventByIdUseCase(eventRepo),
+      useFactory: (eventRepo: EventRepositoryImpl) =>
+        new GetEventByIdUseCase(eventRepo),
       inject: [EventRepositoryImpl],
     },
     {
       provide: GetAllEventsUseCase,
-      useFactory: (eventRepo: EventRepositoryImpl) => new GetAllEventsUseCase(eventRepo),
+      useFactory: (eventRepo: EventRepositoryImpl) =>
+        new GetAllEventsUseCase(eventRepo),
+      inject: [EventRepositoryImpl],
+    },
+    {
+      provide: DeleteEventUseCase,
+      useFactory: (eventRepo: EventRepositoryImpl) =>
+        new DeleteEventUseCase(eventRepo),
       inject: [EventRepositoryImpl],
     },
     {
       provide: GetAllRegistrationsUseCase,
-      useFactory: (registrationRepo: RegistrationRepositoryImpl) => new GetAllRegistrationsUseCase(registrationRepo),
+      useFactory: (registrationRepo: RegistrationRepositoryImpl) =>
+        new GetAllRegistrationsUseCase(registrationRepo),
       inject: [RegistrationRepositoryImpl],
     },
     {
       provide: GetAllProductsUseCase,
-      useFactory: (productRepo: ProductRepositoryImpl) => new GetAllProductsUseCase(productRepo),
+      useFactory: (productRepo: ProductRepositoryImpl) =>
+        new GetAllProductsUseCase(productRepo),
+      inject: [ProductRepositoryImpl],
+    },
+    {
+      provide: GetProductByIdUseCase,
+      useFactory: (productRepo: ProductRepositoryImpl) =>
+        new GetProductByIdUseCase(productRepo),
+      inject: [ProductRepositoryImpl],
+    },
+    {
+      provide: DeleteProductUseCase,
+      useFactory: (productRepo: ProductRepositoryImpl) =>
+        new DeleteProductUseCase(productRepo),
+      inject: [ProductRepositoryImpl],
+    },
+    {
+      provide: CreateProductUseCase,
+      useFactory: (productRepo: ProductRepositoryImpl) =>
+        new CreateProductUseCase(productRepo),
       inject: [ProductRepositoryImpl],
     },
     {
       provide: CreateRegistrationUseCase,
-      useFactory: (regRepo: RegistrationRepositoryImpl) => new CreateRegistrationUseCase(regRepo),
+      useFactory: (regRepo: RegistrationRepositoryImpl) =>
+        new CreateRegistrationUseCase(regRepo),
       inject: [RegistrationRepositoryImpl],
     },
     {
       provide: ConfirmRegistrationUseCase,
-      useFactory: (regRepo: RegistrationRepositoryImpl) => new ConfirmRegistrationUseCase(regRepo),
+      useFactory: (regRepo: RegistrationRepositoryImpl) =>
+        new ConfirmRegistrationUseCase(regRepo),
       inject: [RegistrationRepositoryImpl],
     },
   ],

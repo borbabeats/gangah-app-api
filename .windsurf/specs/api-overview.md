@@ -7,7 +7,10 @@
 ## Authentication
 - Dashboard endpoints require admin role
 - Mobile App endpoints require authenticated user
-- JWT-based authentication (to be implemented)
+- JWT-based authentication (✅ implemented)
+  - Access tokens expire in 15 minutes
+  - Refresh tokens expire in 7 days
+  - Bearer token authentication via Authorization header
 
 ## Response Format
 All responses follow this structure:

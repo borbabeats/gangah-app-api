@@ -8,9 +8,10 @@ export const typeOrmConfig: DataSourceOptions = {
   password: process.env.DB_PASSWORD || 'gangah_password',
   database: process.env.DB_DATABASE || 'gangah',
   entities: [__dirname + '/../../**/*.entity{.ts,.js}'],
+
   migrations: [__dirname + '/migrations/**/*{.ts,.js}'],
   synchronize: false,
   logging: process.env.NODE_ENV === 'development',
 };
 
-export const dataSource = new DataSource(typeOrmConfig);
+export default new DataSource(typeOrmConfig);

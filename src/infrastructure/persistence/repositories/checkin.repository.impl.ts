@@ -64,10 +64,13 @@ export class CheckinRepositoryImpl implements CheckinRepository {
   async findByDateRange(startDate: Date, endDate: Date): Promise<Checkin[]> {
     const entities = await this.typeOrmRepository
       .createQueryBuilder('checkin')
-      .where('checkin.checked_in_at >= :startDate AND checkin.checked_in_at <= :endDate', {
-        startDate,
-        endDate,
-      })
+      .where(
+        'checkin.checked_in_at >= :startDate AND checkin.checked_in_at <= :endDate',
+        {
+          startDate,
+          endDate,
+        },
+      )
       .getMany();
     return entities.map((entity) => this.toDomain(entity));
   }

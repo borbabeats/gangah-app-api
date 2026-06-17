@@ -104,27 +104,34 @@ import { ProfileTypeOrmEntity } from '../../infrastructure/persistence/mysql/ent
     },
     {
       provide: GetEventsUseCase,
-      useFactory: (eventRepo: EventRepositoryImpl) => new GetEventsUseCase(eventRepo),
+      useFactory: (eventRepo: EventRepositoryImpl) =>
+        new GetEventsUseCase(eventRepo),
       inject: [EventRepositoryImpl],
     },
     {
       provide: GetEventByIdUseCase,
-      useFactory: (eventRepo: EventRepositoryImpl) => new GetEventByIdUseCase(eventRepo),
+      useFactory: (eventRepo: EventRepositoryImpl) =>
+        new GetEventByIdUseCase(eventRepo),
       inject: [EventRepositoryImpl],
     },
     {
       provide: CreateRegistrationUseCase,
-      useFactory: (regRepo: RegistrationRepositoryImpl) => new CreateRegistrationUseCase(regRepo),
+      useFactory: (regRepo: RegistrationRepositoryImpl) =>
+        new CreateRegistrationUseCase(regRepo),
       inject: [RegistrationRepositoryImpl],
     },
     {
       provide: GetUserRegistrationsUseCase,
-      useFactory: (regRepo: RegistrationRepositoryImpl) => new GetUserRegistrationsUseCase(regRepo),
+      useFactory: (regRepo: RegistrationRepositoryImpl) =>
+        new GetUserRegistrationsUseCase(regRepo),
       inject: [RegistrationRepositoryImpl],
     },
     {
       provide: CreateCheckinUseCase,
-      useFactory: (checkinRepo: CheckinRepositoryImpl, regRepo: RegistrationRepositoryImpl) => new CreateCheckinUseCase(checkinRepo, regRepo),
+      useFactory: (
+        checkinRepo: CheckinRepositoryImpl,
+        regRepo: RegistrationRepositoryImpl,
+      ) => new CreateCheckinUseCase(checkinRepo, regRepo),
       inject: [CheckinRepositoryImpl, RegistrationRepositoryImpl],
     },
   ],

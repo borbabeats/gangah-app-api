@@ -30,8 +30,9 @@ export class Event extends BaseEntity {
     checkinRadiusMeters: number = 200,
     createdAt?: Date,
     updatedAt?: Date,
+    deletedAt?: Date | null,
   ) {
-    super(id, createdAt, updatedAt);
+    super(id, createdAt, updatedAt, deletedAt);
     this._title = title;
     this._moduleNumber = moduleNumber;
     this._location = location;

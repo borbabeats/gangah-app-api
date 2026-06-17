@@ -20,7 +20,9 @@ export class ProductRepositoryImpl implements ProductRepository {
   }
 
   async findAll(): Promise<Product[]> {
-    const entities = await this.typeOrmRepository.find();
+    const entities = await this.typeOrmRepository.find({
+      withDeleted: false,
+    });
     return entities.map((entity) => this.toDomain(entity));
   }
 
@@ -34,6 +36,10 @@ export class ProductRepositoryImpl implements ProductRepository {
     await this.typeOrmRepository.delete(id);
   }
 
+  async softDelete(id: string): Promise<void> {
+    await this.typeOrmRepository.softDelete(id);
+  }
+
   async exists(id: string): Promise<boolean> {
     const count = await this.typeOrmRepository.count({ where: { id } });
     return count > 0;
@@ -42,6 +48,7 @@ export class ProductRepositoryImpl implements ProductRepository {
   async findByCategory(category: ProductCategory): Promise<Product[]> {
     const entities = await this.typeOrmRepository.find({
       where: { category: category },
+      withDeleted: false,
     });
     return entities.map((entity) => this.toDomain(entity));
   }
@@ -49,6 +56,7 @@ export class ProductRepositoryImpl implements ProductRepository {
   async findInStock(): Promise<Product[]> {
     const entities = await this.typeOrmRepository.find({
       where: { in_stock: true },
+      withDeleted: false,
     });
     return entities.map((entity) => this.toDomain(entity));
   }
@@ -56,6 +64,7 @@ export class ProductRepositoryImpl implements ProductRepository {
   async findOutOfStock(): Promise<Product[]> {
     const entities = await this.typeOrmRepository.find({
       where: { in_stock: false },
+      withDeleted: false,
     });
     return entities.map((entity) => this.toDomain(entity));
   }
@@ -67,11 +76,12 @@ export class ProductRepositoryImpl implements ProductRepository {
     sortOrder: 'ASC' | 'DESC' = 'DESC',
   ): Promise<{ data: Product[]; total: number }> {
     const skip = (page - 1) * limit;
-    
+
     const [entities, total] = await this.typeOrmRepository.findAndCount({
       skip,
       take: limit,
       order: { [sortBy]: sortOrder },
+      withDeleted: false,
     });
 
     return {
@@ -91,6 +101,7 @@ export class ProductRepositoryImpl implements ProductRepository {
       entity.in_stock,
       entity.created_at,
       undefined,
+      entity.deleted_at,
     );
   }
 

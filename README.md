@@ -1,98 +1,250 @@
+# Gangah App API
+
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+<p align="center">API REST para aplicativo Gangah - Sistema de gerenciamento de eventos, registros e produtos com dashboard administrativo e aplicativo mobile.</p>
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Descrição
 
-## Description
+A Gangah App API é uma API RESTful construída com NestJS que fornece backend para um sistema de gerenciamento de eventos. O sistema consiste em duas partes principais:
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- **Dashboard Administrativo**: Interface para administradores gerenciarem eventos, produtos, registros e usuários
+- **Aplicativo Mobile**: Interface para alunos e embaixadores acessarem eventos, fazerem registros, check-ins e visualizarem produtos
 
-## Project setup
+## Tecnologias
+
+- **Framework**: NestJS (Node.js)
+- **Linguagem**: TypeScript
+- **Banco de Dados**: MySQL com TypeORM
+- **Autenticação**: JWT (JSON Web Tokens)
+- **Documentação**: Swagger/OpenAPI
+- **Validação**: class-validator e class-transformer
+- **OAuth**: Google OAuth Integration
+
+## Funcionalidades do Dashboard Administrativo
+
+O dashboard administrativo fornece endpoints protegidos por autenticação JWT para gerenciamento completo do sistema.
+
+### Autenticação
+- **POST /api/auth/login** - Login de administradores
+- **POST /api/auth/refresh** - Renovação de token de acesso
+- **POST /api/auth/logout** - Logout de administradores
+
+### Gerenciamento de Eventos
+- **GET /api/events** - Listar todos os eventos com paginação
+- **GET /api/events/:id** - Obter detalhes de um evento específico
+- **POST /api/events** - Criar novo evento
+- **PUT /api/events/:id** - Atualizar evento existente
+- **DELETE /api/events/:id** - Deletar evento
+
+### Gerenciamento de Produtos
+- **GET /api/products** - Listar todos os produtos com paginação
+- **GET /api/products/:id** - Obter detalhes de um produto específico
+- **POST /api/products** - Criar novo produto
+- **PUT /api/products/:id** - Atualizar produto existente
+- **DELETE /api/products/:id** - Deletar produto
+
+### Gerenciamento de Registros
+- **GET /api/registrations** - Listar todos os registros com paginação
+- **POST /api/registrations** - Criar novo registro
+- **PATCH /api/registrations/:id/confirm** - Confirmar registro
+- **PATCH /api/registrations/:id/reject** - Rejeitar registro
+- **PATCH /api/registrations/:id/cancel** - Cancelar registro
+
+## Funcionalidades do Aplicativo Mobile
+
+O aplicativo mobile fornece endpoints para alunos e embaixadores interagirem com o sistema.
+
+### Autenticação
+- **POST /app/auth/login** - Login de alunos/embajadores
+- **POST /app/auth/google** - Login com Google OAuth
+- **POST /app/auth/register** - Registro de novos alunos
+- **POST /app/auth/refresh** - Renovação de token de acesso
+- **POST /app/auth/logout** - Logout de usuários
+
+### Eventos
+- **GET /app/events** - Listar todos os eventos disponíveis
+- **GET /app/events/upcoming** - Listar próximos eventos
+- **GET /app/events/:id** - Obter detalhes de um evento específico
+
+### Registros
+- **GET /app/registrations** - Listar registros do usuário autenticado
+- **POST /app/registrations** - Criar novo registro em evento
+- **PATCH /app/registrations/:id/cancel** - Cancelar registro do usuário
+
+### Check-ins
+- **GET /app/checkins** - Listar check-ins do usuário
+- **POST /app/checkins** - Criar novo check-in em evento
+- **GET /app/checkins/event/:eventId** - Listar check-ins de um evento específico
+
+### Produtos
+- **GET /app/products** - Listar todos os produtos disponíveis
+- **GET /app/products/category/:category** - Listar produtos por categoria
+
+### Embaixador
+- **GET /app/ambassador/profile** - Obter perfil do embaixador (protegido)
+
+## Instalação
 
 ```bash
 $ npm install
 ```
 
-## Compile and run the project
+## Configuração
+
+Crie um arquivo `.env` na raiz do projeto com as seguintes variáveis de ambiente:
+
+```env
+PORT=3000
+DATABASE_HOST=localhost
+DATABASE_PORT=3306
+DATABASE_USERNAME=root
+DATABASE_PASSWORD=your_password
+DATABASE_NAME=gangah_db
+JWT_SECRET=your_jwt_secret_key
+JWT_EXPIRATION=15m
+JWT_REFRESH_EXPIRATION=7d
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+```
+
+## Execução do Projeto
 
 ```bash
-# development
+# desenvolvimento
 $ npm run start
 
-# watch mode
+# modo watch (desenvolvimento com auto-reload)
 $ npm run start:dev
 
-# production mode
+# modo debug
+$ npm run start:debug
+
+# modo produção
 $ npm run start:prod
 ```
 
-## Run tests
+## Docker
+
+O projeto inclui suporte para Docker com os seguintes comandos:
 
 ```bash
-# unit tests
+# Construir containers
+$ npm run docker:build
+
+# Iniciar containers
+$ npm run docker:up
+
+# Parar containers
+$ npm run docker:down
+
+# Ver logs
+$ npm run docker:logs
+
+# Status dos containers
+$ npm run docker:ps
+
+# Reiniciar containers
+$ npm run docker:restart
+
+# Limpar tudo (reconstruir do zero)
+$ npm run docker:clean
+```
+
+## Documentação da API
+
+A documentação Swagger está disponível após iniciar a aplicação em:
+
+```
+http://localhost:3000/api-docs
+```
+
+A documentação inclui informações detalhadas sobre todos os endpoints, parâmetros, respostas e exemplos de uso.
+
+## Testes
+
+```bash
+# testes unitários
 $ npm run test
 
-# e2e tests
+# testes e2e
 $ npm run test:e2e
 
-# test coverage
+# cobertura de testes
 $ npm run test:cov
+
+# testes em modo watch
+$ npm run test:watch
+
+# testes em modo debug
+$ npm run test:debug
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Linting
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# Executar lint e corrigir problemas automaticamente
+$ npm run lint
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## Estrutura do Projeto
 
-## Resources
+```
+src/
+├── application/           # Casos de uso e DTOs
+│   ├── dto/              # Data Transfer Objects
+│   └── use-cases/        # Lógica de negócio
+├── domain/               # Entidades de domínio
+├── infrastructure/       # Configurações e implementações técnicas
+│   ├── auth/            # Autenticação JWT
+│   ├── exceptions/      # Filtros de exceções
+│   └── persistence/     # Configuração de banco de dados
+├── presentation/         # Controllers e módulos
+│   ├── controllers/     # Controladores API e App
+│   └── modules/         # Módulos de apresentação
+├── app.module.ts        # Módulo principal
+└── main.ts              # Ponto de entrada
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+## Arquitetura
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+O projeto segue uma arquitetura em camadas com separação clara de responsabilidades:
 
-## Support
+- **Domain Layer**: Entidades de domínio e regras de negócio
+- **Application Layer**: Casos de uso e DTOs
+- **Infrastructure Layer**: Implementações técnicas (banco de dados, autenticação)
+- **Presentation Layer**: Controllers e módulos de apresentação
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## Segurança
 
-## Stay in touch
+- Autenticação via JWT tokens
+- Proteção de rotas administrativas com guards
+- Validação de dados com class-validator
+- Hash de senhas com bcrypt
+- Integração com Google OAuth
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## Próximos Passos
 
-## License
+Funcionalidades planejadas para implementação futura:
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- [ ] Implementação completa de refresh token
+- [ ] Implementação de logout
+- [ ] Sistema de notificações
+- [ ] Upload de imagens para eventos e produtos
+- [ ] Relatórios e analytics
+- [ ] Integração com gateways de pagamento
+- [ ] Sistema de avaliações e comentários
+- [ ] Chat/mensagens entre usuários
+
+## Recursos
+
+- [NestJS Documentation](https://docs.nestjs.com)
+- [TypeORM Documentation](https://typeorm.io)
+- [Swagger/OpenAPI](https://swagger.io)
+- [Passport.js](http://www.passportjs.org)
+
+## Licença
+
+Projeto privado - Todos os direitos reservados.

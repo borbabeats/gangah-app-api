@@ -3,30 +3,36 @@ import { AuthUserRepository } from '../../../domain/repositories/auth-user.repos
 import { ProfileRepository } from '../../../domain/repositories/profile.repository.interface';
 import { AuthUser } from '../../../domain/entities/auth-user.entity';
 import { Profile } from '../../../domain/entities/profile.entity';
-import { AuthRole, AuthProvider } from '../../../domain/value-objects/auth-role.enum';
+import {
+  AuthRole,
+  AuthProvider,
+} from '../../../domain/value-objects/auth-role.enum';
 import { GoogleLoginDto } from '../../dto/login.dto';
 import { AuthResponseDto } from '../../dto/auth-response.dto';
 import { JwtAuthService } from '../../../infrastructure/auth/jwt.service';
 
-export class GoogleLoginUseCase implements UseCase<GoogleLoginDto, AuthResponseDto> {
+export class GoogleLoginUseCase implements UseCase<
+  GoogleLoginDto,
+  AuthResponseDto
+> {
   constructor(
     private readonly authUserRepository: AuthUserRepository,
     private readonly profileRepository: ProfileRepository,
     private readonly jwtAuthService: JwtAuthService,
   ) {}
 
-  async execute(input: GoogleLoginDto): Promise<AuthResponseDto> {
+  async execute(_input: GoogleLoginDto): Promise<AuthResponseDto> {
     // TODO: Verify Google ID token with Google OAuth API
     // For now, we'll create a stub implementation
-    
+
     // Extract user info from Google token (stub)
     const googleUserId = 'google-user-id';
     const email = 'google-user@example.com';
     const name = 'Google User';
-    
+
     // Check if user exists by email
     let authUser = await this.authUserRepository.findByEmail(email);
-    
+
     if (!authUser) {
       // Create new profile
       const profile = new Profile(
@@ -36,7 +42,7 @@ export class GoogleLoginUseCase implements UseCase<GoogleLoginDto, AuthResponseD
         undefined,
       );
       await this.profileRepository.save(profile);
-      
+
       // Create new auth user
       authUser = new AuthUser(
         crypto.randomUUID(),
@@ -57,7 +63,11 @@ export class GoogleLoginUseCase implements UseCase<GoogleLoginDto, AuthResponseD
     await this.authUserRepository.updateLastLogin(authUser.id);
 
     // Generate JWT tokens
-    const tokens = await this.jwtAuthService.generateTokens(authUser.id, authUser.email, authUser.role);
+    const tokens = this.jwtAuthService.generateTokens(
+      authUser.id,
+      authUser.email,
+      authUser.role,
+    );
 
     // Get profile
     const profile = await this.profileRepository.findById(authUser.profileId);

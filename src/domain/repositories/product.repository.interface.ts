@@ -6,5 +6,10 @@ export interface ProductRepository extends BaseRepository<Product> {
   findByCategory(category: ProductCategory): Promise<Product[]>;
   findInStock(): Promise<Product[]>;
   findOutOfStock(): Promise<Product[]>;
-  findAllPaginated(page: number, limit: number, sortBy?: string, sortOrder?: 'ASC' | 'DESC'): Promise<{ data: Product[]; total: number }>;
+  findAllPaginated(
+    page: number,
+    limit: number,
+    sortBy?: string,
+    sortOrder?: 'ASC' | 'DESC',
+  ): Promise<{ data: Product[]; total: number }>;
 }

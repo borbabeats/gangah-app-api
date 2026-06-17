@@ -15,12 +15,17 @@ export class EventRepositoryImpl implements EventRepository {
   ) {}
 
   async findById(id: string): Promise<Event | null> {
-    const entity = await this.typeOrmRepository.findOne({ where: { id } });
+    const entity = await this.typeOrmRepository.findOne({
+      where: { id },
+      withDeleted: false,
+    });
     return entity ? this.toDomain(entity) : null;
   }
 
   async findAll(): Promise<Event[]> {
-    const entities = await this.typeOrmRepository.find();
+    const entities = await this.typeOrmRepository.find({
+      withDeleted: false,
+    });
     return entities.map((entity) => this.toDomain(entity));
   }
 
@@ -34,6 +39,10 @@ export class EventRepositoryImpl implements EventRepository {
     await this.typeOrmRepository.delete(id);
   }
 
+  async softDelete(id: string): Promise<void> {
+    await this.typeOrmRepository.softDelete(id);
+  }
+
   async exists(id: string): Promise<boolean> {
     const count = await this.typeOrmRepository.count({ where: { id } });
     return count > 0;
@@ -42,6 +51,7 @@ export class EventRepositoryImpl implements EventRepository {
   async findByModuleNumber(moduleNumber: number): Promise<Event[]> {
     const entities = await this.typeOrmRepository.find({
       where: { module_number: moduleNumber },
+      withDeleted: false,
     });
     return entities.map((entity) => this.toDomain(entity));
   }
@@ -50,6 +60,7 @@ export class EventRepositoryImpl implements EventRepository {
     const entities = await this.typeOrmRepository
       .createQueryBuilder('event')
       .where('event.starts_at > :now', { now: new Date() })
+      .withDeleted()
       .getMany();
     return entities.map((entity) => this.toDomain(entity));
   }
@@ -58,6 +69,7 @@ export class EventRepositoryImpl implements EventRepository {
     const entities = await this.typeOrmRepository
       .createQueryBuilder('event')
       .where('event.ends_at < :now', { now: new Date() })
+      .withDeleted()
       .getMany();
     return entities.map((entity) => this.toDomain(entity));
   }
@@ -68,6 +80,7 @@ export class EventRepositoryImpl implements EventRepository {
       .where('event.starts_at <= :now AND event.ends_at >= :now', {
         now: new Date(),
       })
+      .withDeleted()
       .getMany();
     return entities.map((entity) => this.toDomain(entity));
   }
@@ -79,6 +92,7 @@ export class EventRepositoryImpl implements EventRepository {
         startDate,
         endDate,
       })
+      .withDeleted()
       .getMany();
     return entities.map((entity) => this.toDomain(entity));
   }
@@ -90,11 +104,12 @@ export class EventRepositoryImpl implements EventRepository {
     sortOrder: 'ASC' | 'DESC' = 'DESC',
   ): Promise<{ data: Event[]; total: number }> {
     const skip = (page - 1) * limit;
-    
+
     const [entities, total] = await this.typeOrmRepository.findAndCount({
       skip,
       take: limit,
       order: { [sortBy]: sortOrder },
+      withDeleted: false,
     });
 
     return {
@@ -127,6 +142,7 @@ export class EventRepositoryImpl implements EventRepository {
       entity.checkin_radius_meters,
       entity.created_at,
       undefined,
+      entity.deleted_at,
     );
   }
 
@@ -148,6 +164,7 @@ export class EventRepositoryImpl implements EventRepository {
     entity.qr_secret = domain.qrSecret;
     entity.checkin_radius_meters = domain.checkinRadiusMeters;
     entity.created_at = domain.createdAt;
+    entity.deleted_at = domain.deletedAt;
     return entity;
   }
 }

@@ -83,7 +83,7 @@ export class RegistrationRepositoryImpl implements RegistrationRepository {
     sortOrder: 'ASC' | 'DESC' = 'DESC',
   ): Promise<{ data: Registration[]; total: number }> {
     const skip = (page - 1) * limit;
-    
+
     const [entities, total] = await this.typeOrmRepository.findAndCount({
       skip,
       take: limit,

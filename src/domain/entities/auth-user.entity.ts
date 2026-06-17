@@ -99,7 +99,9 @@ export class AuthUser extends BaseEntity {
   }
 
   canAccessApp(): boolean {
-    return this._role === AuthRole.STUDENT || this._role === AuthRole.AMBASSADOR;
+    return (
+      this._role === AuthRole.STUDENT || this._role === AuthRole.AMBASSADOR
+    );
   }
 
   canTeach(): boolean {

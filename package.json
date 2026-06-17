@@ -24,7 +24,12 @@
     "docker:logs": "docker-compose logs -f",
     "docker:ps": "docker-compose ps",
     "docker:restart": "docker-compose restart",
-    "docker:clean": "docker-compose down -v && docker-compose build --no-cache"
+    "docker:clean": "docker-compose down -v && docker-compose build --no-cache",
+    "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js",
+    "migration:generate": "npm run typeorm -- migration:generate -d src/infrastructure/persistence/mysql/typeorm.config.ts",
+    "migration:run": "npm run typeorm -- migration:run -d src/infrastructure/persistence/mysql/typeorm.config.ts",
+    "migration:revert": "npm run typeorm -- migration:revert -d src/infrastructure/persistence/mysql/typeorm.config.ts",
+    "migration:show": "npm run typeorm -- migration:show -d src/infrastructure/persistence/mysql/typeorm.config.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",

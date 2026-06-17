@@ -3,7 +3,10 @@ import { AuthUserRepository } from '../../../domain/repositories/auth-user.repos
 import { ProfileRepository } from '../../../domain/repositories/profile.repository.interface';
 import { AuthUser } from '../../../domain/entities/auth-user.entity';
 import { Profile } from '../../../domain/entities/profile.entity';
-import { AuthRole, AuthProvider } from '../../../domain/value-objects/auth-role.enum';
+import {
+  AuthRole,
+  AuthProvider,
+} from '../../../domain/value-objects/auth-role.enum';
 import { RegisterDto } from '../../dto/login.dto';
 import { AuthResponseDto } from '../../dto/auth-response.dto';
 import * as bcrypt from 'bcrypt';
@@ -24,7 +27,9 @@ export class RegisterUseCase implements UseCase<RegisterDto, AuthResponseDto> {
     }
 
     // Check if username already exists
-    const existingUsername = await this.authUserRepository.findByUsername(input.username);
+    const existingUsername = await this.authUserRepository.findByUsername(
+      input.username,
+    );
     if (existingUsername) {
       throw new Error('Username already taken');
     }
@@ -55,7 +60,11 @@ export class RegisterUseCase implements UseCase<RegisterDto, AuthResponseDto> {
     await this.authUserRepository.save(authUser);
 
     // Generate JWT tokens
-    const tokens = await this.jwtAuthService.generateTokens(authUser.id, authUser.email, authUser.role);
+    const tokens = this.jwtAuthService.generateTokens(
+      authUser.id,
+      authUser.email,
+      authUser.role,
+    );
 
     return {
       accessToken: tokens.accessToken,

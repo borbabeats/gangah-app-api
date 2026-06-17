@@ -1,4 +1,10 @@
-import { Entity, Column, PrimaryColumn, CreateDateColumn } from 'typeorm';
+import {
+  Entity,
+  Column,
+  PrimaryColumn,
+  CreateDateColumn,
+  DeleteDateColumn,
+} from 'typeorm';
 
 @Entity('products')
 export class ProductTypeOrmEntity {
@@ -28,4 +34,7 @@ export class ProductTypeOrmEntity {
 
   @CreateDateColumn({ name: 'created_at', type: 'timestamp' })
   created_at: Date;
+
+  @DeleteDateColumn({ name: 'deleted_at', type: 'timestamp', nullable: true })
+  deleted_at: Date | null;
 }

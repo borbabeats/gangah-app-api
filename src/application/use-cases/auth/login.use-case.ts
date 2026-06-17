@@ -1,9 +1,6 @@
 import { UseCase } from '../base.use-case';
 import { AuthUserRepository } from '../../../domain/repositories/auth-user.repository.interface';
 import { ProfileRepository } from '../../../domain/repositories/profile.repository.interface';
-import { AuthUser } from '../../../domain/entities/auth-user.entity';
-import { Profile } from '../../../domain/entities/profile.entity';
-import { AuthRole, AuthProvider } from '../../../domain/value-objects/auth-role.enum';
 import { LoginDto } from '../../dto/login.dto';
 import { AuthResponseDto } from '../../dto/auth-response.dto';
 import * as bcrypt from 'bcrypt';
@@ -46,8 +43,12 @@ export class LoginUseCase implements UseCase<LoginDto, AuthResponseDto> {
     await this.authUserRepository.updateLastLogin(authUser.id);
 
     // Generate JWT tokens
-    const tokens = await this.jwtAuthService.generateTokens(authUser.id, authUser.email, authUser.role);
-    
+    const tokens = this.jwtAuthService.generateTokens(
+      authUser.id,
+      authUser.email,
+      authUser.role,
+    );
+
     // Get profile
     const profile = await this.profileRepository.findById(authUser.profileId);
 

@@ -23,10 +23,18 @@ export class RegisterDto {
   @ApiProperty({ example: 'password123', description: 'User password' })
   password: string;
 
-  @ApiProperty({ example: 'Student Name', required: false, description: 'Full name' })
+  @ApiProperty({
+    example: 'Student Name',
+    required: false,
+    description: 'Full name',
+  })
   fullName?: string;
 
-  @ApiProperty({ example: '+5511988888888', required: false, description: 'Phone number' })
+  @ApiProperty({
+    example: '+5511988888888',
+    required: false,
+    description: 'Phone number',
+  })
   phone?: string;
 }
 
